@@ -1,6 +1,7 @@
 package com.example.tasklistwithroom.di
 
 import com.example.tasklistwithroom.data.TaskRepository
+import com.example.tasklistwithroom.domain.task.usecase.CheckTaskUseCase
 import com.example.tasklistwithroom.domain.task.usecase.DeleteAllTasksUseCase
 import com.example.tasklistwithroom.domain.task.usecase.DeleteTaskUseCase
 import com.example.tasklistwithroom.domain.task.usecase.GetTasksUseCase
@@ -21,7 +22,8 @@ object UseCaseModule {
             getTasks = GetTasksUseCase(taskRepository),
             insertTask = InsertTaskUseCase(taskRepository),
             deleteTask = DeleteTaskUseCase(taskRepository),
-            deleteTasks = DeleteAllTasksUseCase(taskRepository)
+            deleteTasks = DeleteAllTasksUseCase(taskRepository),
+            checkTask = CheckTaskUseCase(taskRepository)
         )
     }
 }

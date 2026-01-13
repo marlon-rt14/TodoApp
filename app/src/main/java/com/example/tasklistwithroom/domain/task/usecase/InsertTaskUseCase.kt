@@ -7,5 +7,6 @@ import javax.inject.Inject
 class InsertTaskUseCase @Inject constructor(
     private val taskRepository: TaskRepository
 ) {
-    suspend operator fun invoke(task: TaskItem) = taskRepository.insertTask(task)
+    suspend operator fun invoke(task: TaskItem): TaskItem =
+        taskRepository.insertTask(task)
 }

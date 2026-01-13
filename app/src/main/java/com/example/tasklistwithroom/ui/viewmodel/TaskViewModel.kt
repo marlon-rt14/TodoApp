@@ -17,6 +17,10 @@ class TaskViewModel @Inject constructor(
     val tasks = MutableLiveData<List<TaskItem>>(emptyList())
     val isLoading = MutableLiveData<Boolean>()
 
+    init {
+        getAllTasks()
+    }
+
     fun getAllTasks() {
         viewModelScope.launch {
             isLoading.postValue(true)
@@ -41,6 +45,15 @@ class TaskViewModel @Inject constructor(
     fun deleteAllTasks() = viewModelScope.launch {
         taskUseCase.deleteTasks()
         tasks.value = emptyList()
+    }
+
+    fun checkTask(id: Int, isDone: Boolean) = viewModelScope.launch {
+        val task = taskUseCase.checkTask(id, isDone)
+        if (task != null) {
+            tasks.postValue(tasks.value?.map {
+                if (it.id == id) task else it
+            })
+        }
     }
 
 }

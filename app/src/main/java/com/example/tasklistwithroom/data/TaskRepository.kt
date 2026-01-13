@@ -14,6 +14,11 @@ class TaskRepository @Inject constructor(
         return response.map { it -> it.toDomain() }
     }
 
+    suspend fun getTaskById(id: Int): TaskItem? {
+        val response = taskDao.getTaskById(id)
+        return response?.toDomain()
+    }
+
     suspend fun insertTask(task: TaskItem): TaskItem {
         val newId = taskDao.insertTask(task.toEntity())
         return task.copy(id = newId.toInt())
@@ -22,4 +27,10 @@ class TaskRepository @Inject constructor(
     suspend fun deleteTask(id: Int) = taskDao.deleteTask(id)
 
     suspend fun deleteAllTasks() = taskDao.deleteAllTasks()
+
+    suspend fun checkTask(id: Int, isDone: Boolean): TaskItem? {
+        val rows = taskDao.updateTask(id, isDone)
+        return if (rows > 0) getTaskById(id)!! else null
+    }
+
 }
