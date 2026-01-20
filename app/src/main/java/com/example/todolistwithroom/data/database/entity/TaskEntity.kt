@@ -2,11 +2,15 @@ package com.example.todolistwithroom.data.database.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.example.todolistwithroom.data.model.TodoModel
 import com.example.todolistwithroom.domain.task.model.TaskItem
 
-@Entity(tableName = "task_table")
+@Entity(
+    tableName = "task_table",
+    indices = [Index("remoteId", unique = true)]
+)
 data class TaskEntity(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo("id") val id: Int = 0,
